@@ -1,0 +1,24 @@
+MACHINE LAYOUT CHO IPHONE (PWA, dùng không hết hạn)
+
+BƯỚC 1 - Cho PC có địa chỉ HTTPS (làm 1 lần, trên PC chạy SlotFeeder)
+  a) Vào https://login.tailscale.com/admin/dns : bật MagicDNS và "HTTPS Certificates".
+  b) Mở PowerShell trên PC, chạy:   tailscale serve --bg 8765
+     (nếu báo cú pháp khác:        tailscale serve --bg http://127.0.0.1:8765 )
+  c) Chạy:  tailscale serve status   -> sẽ thấy địa chỉ dạng  https://ten-pc.ten-tailnet.ts.net
+     Mở thử  https://ten-pc.ten-tailnet.ts.net/api/mobile?t=MÃ  trên điện thoại (đã bật Tailscale) - thấy JSON là đúng.
+  d) PC phải trả header CORS (Access-Control-Allow-Origin: *) cho /api/mobile (tài liệu FAM ghi là đã mở).
+
+BƯỚC 2 - Đưa trang lên GitHub Pages (miễn phí)
+  a) Tạo repository mới trên GitHub, upload cả 6 file trong thư mục này (index.html, sw.js, manifest.webmanifest, 3 icon).
+  b) Settings -> Pages -> Source: "Deploy from a branch" -> Branch: main / (root) -> Save.
+  c) Sau ~1 phút có địa chỉ  https://TEN-BAN.github.io/TEN-REPO/
+  (Trang chỉ chứa giao diện, không chứa dữ liệu nhà máy. Dữ liệu chỉ đi từ PC tới điện thoại qua Tailscale.)
+
+BƯỚC 3 - Cài lên iPhone
+  a) Cài Tailscale trên iPhone, đăng nhập cùng tài khoản với PC, bật VPN.
+  b) Mở địa chỉ GitHub Pages bằng Safari -> Share -> "Add to Home Screen".
+  c) Mở app từ biểu tượng ngoài màn hình chính. Cho phép Camera khi hỏi.
+  d) Ô PC address: dán  https://ten-pc.ten-tailnet.ts.net  ; ô Code: mã trên PC ; bấm Connect.
+     (Nhập trong app đã cài ngoài màn hình chính - nó lưu riêng, không dùng chung với Safari.)
+
+CẬP NHẬT: upload file index.html mới lên GitHub; app tự lấy bản mới ở lần mở kế tiếp (đóng hẳn app rồi mở lại 2 lần).
